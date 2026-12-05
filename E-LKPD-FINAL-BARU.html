@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-LKPD Interaktif - Menentukan Ide Pokok Kelas V SD | Mutiara Zahra Kharunnisa</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;background:#FFF7ED;color:#172554}
+header{background:#2563eb;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
+header b{font-size:18px}button{cursor:pointer;border:0;border-radius:14px;padding:12px 18px;font-weight:800}
+.btn{background:#2563eb;color:#fff}.btn2{background:#f59e0b;color:#fff}.ghost{background:#eef2ff;color:#2563eb}
+.wrap{max-width:900px;margin:0 auto;padding:18px}.card{background:#fff;border:2px solid #dbeafe;border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+input,select{width:100%;padding:12px;border:3px solid #dbeafe;border-radius:14px;font-weight:700;margin:6px 0 12px}
+label{font-weight:800}.badge{background:#fff8e7;border:2px solid #fde68a;padding:10px 14px;border-radius:14px;font-weight:800}
+.opt{display:block;width:100%;text-align:left;background:#f8fafc;border:2px solid #e2e8f0;margin:8px 0;padding:12px;border-radius:14px;font-weight:700}
+.opt.sel{background:#dbeafe;border-color:#2563eb}.opt.correct{background:#dcfce7;border-color:#16a34a}.opt.wrong{background:#fee2e2;border-color:#dc2626}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid3{grid-template-columns:1fr 1fr 1fr}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid #e2e8f0;padding:10px;text-align:left}
+footer{background:#fff;border-top:2px solid #fde68a;padding:18px;text-align:center;font-weight:700;color:#475569}
+.hidden{display:none}.pill{background:#fef3c7;padding:6px 10px;border-radius:999px;font-weight:800}
+.progress{height:12px;background:#e2e8f0;border-radius:999px;overflow:hidden}.progress>div{height:100%;background:#f59e0b;width:33%}
+@media(max-width:600px){.grid,.grid3{grid-template-columns:1fr}}
+</style></head><body>
+<header><b>📚 E-LKPD Ide Pokok • Kelas V SD</b><div><button class="ghost" onclick="goBeranda()">Beranda</button> <button class="btn2" onclick="openAdmin()">Admin</button></div></header>
+<div class="wrap">
+<!-- HOME / IDENTITAS -->
+<section id="home">
+<div class="card" style="text-align:center"><div style="font-size:52px">📖✨</div><h1>E-LKPD Interaktif Berbasis Contoh Bertahap<br>Menentukan Ide Pokok</h1><p><b>Siswa Kelas V Sekolah Dasar</b></p><div class="badge">Disusun oleh: <span style="color:#ea580c">Mutiara Zahra Kharunnisa</span></div><p>Belajar bertahap: lihat contoh → bandingkan → coba sendiri → latihan!</p></div>
+<div class="card"><h2>👤 Identitas Siswa</h2>
+<label>Nama Lengkap *</label><input id="nama" placeholder="Contoh: Andi Pratama">
+<label>Kelas</label><select id="kelas"><option>V-A</option><option>V-B</option><option>V-C</option><option>V-D</option><option>Lainnya</option></select>
+<label>Nomor Absen</label><input id="absen" placeholder="Contoh: 12">
+<label>Nama Sekolah</label><input id="sekolah" placeholder="Contoh: SDN 01 Jakarta">
+<button class="btn" style="width:100%" onclick="mulai()">Mulai Belajar →</button><p id="err" style="color:red;font-weight:800"></p><button class="ghost" style="width:100%;margin-top:8px" onclick="goBeranda()">← Kembali ke Menu: Materi • Tujuan • Contoh • Latihan • Nilai Saya</button></div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="hidden"><div class="card"><h2>Halo, <span id="halo"></span> 👋</h2><p id="infoSiswa"></p><div class="progress"><div id="prog"></div></div><p id="progText"></p></div>
+<div class="grid"><div class="card" onclick="show('tujuan')" style="cursor:pointer"><h3>🎯 Tujuan Pembelajaran</h3><p>Apa yang akan kamu capai hari ini.</p></div>
+<div class="card" onclick="show('materi')" style="cursor:pointer"><h3>📚 Materi Pembelajaran</h3><p>Pengertian, ciri, dan letak ide pokok.</p></div>
+<div class="card" onclick="show('contoh')" style="cursor:pointer"><h3>💡 Contoh Bertahap</h3><p>3 tahap: Contoh → Membandingkan → Coba Soal.</p></div>
+<div class="card" onclick="show('latihan')" style="cursor:pointer"><h3>✍️ Latihan 10 Soal</h3><p>Uji pemahamanmu, nilai langsung muncul!</p></div></div>
+<div class="card"><h3>🏆 Nilai Saya</h3><p id="nilaiSaya">Belum mengerjakan latihan.</p><button class="btn" onclick="show('latihan')">Kerjakan Latihan</button></div>
+<div class="card"><h3>👤 Identitas Siswa</h3><p>Lihat / ubah nama, kelas, absen, dan sekolahmu.</p><button class="btn" onclick="show('home')">Buka Identitas Siswa</button></div></section>
+
+<!-- TUJUAN -->
+<section id="tujuan" class="hidden"><div class="card"><h2>🎯 Tujuan Pembelajaran</h2><ul><li>✅ Siswa dapat menentukan ide pokok suatu paragraf.</li><li>✅ Siswa dapat membedakan ide pokok dan kalimat penjelas.</li><li>✅ Siswa dapat membandingkan ide pokok dari dua paragraf.</li><li>✅ Siswa dapat menyimpulkan ide pokok dengan kalimat sendiri.</li></ul><button class="btn" onclick="show('materi')">Lanjut ke Materi →</button> <button class="ghost" onclick="show('dashboard')">← Beranda / Menu</button></div></section>
+
+<!-- MATERI -->
+<section id="materi" class="hidden"><div class="card"><h2>📚 Materi: Apa Itu Ide Pokok?</h2>
+<p><b>Ide pokok</b> adalah gagasan utama / inti dari sebuah paragraf. Semua kalimat lain menjelaskan ide pokok itu.</p>
+<h3>🔍 Ciri-ciri Ide Pokok</h3><ul><li>Berisi inti pembicaraan paragraf</li><li>Biasanya berupa 1 kalimat</li><li>Dijelaskan oleh kalimat-kalimat lain</li></ul>
+<h3>📍 Letak Ide Pokok</h3><ul><li><b>Awal (deduktif):</b> kalimat pertama</li><li><b>Akhir (induktif):</b> kalimat terakhir / kesimpulan</li><li><b>Awal + Akhir (campuran):</b> diulang di awal dan akhir</li><li><b>Tersirat:</b> tidak tertulis langsung, harus disimpulkan</li></ul>
+<h3>⚡ 3 Langkah Menemukan Ide Pokok</h3><p>1. Baca seluruh paragraf sampai selesai.<br>2. Tanya: paragraf ini membicarakan apa?<br>3. Temukan kalimat yang paling umum / yang dijelaskan kalimat lain.</p>
+<h3>📌 Contoh Paragraf</h3><p style="background:#fffbeb;padding:12px;border-radius:12px"><b>Hutan adalah paru-paru dunia.</b> Pohon-pohon di hutan menghasilkan oksigen yang kita hirup setiap hari. Selain itu, hutan menjadi rumah bagi banyak hewan.</p><p><b>Ide pokoknya:</b> Hutan adalah paru-paru dunia.</p>
+<button class="btn" onclick="show('contoh')">Lanjut ke Contoh Bertahap →</button></div></section>
+
+<!-- CONTOH BERTAHAP -->
+<section id="contoh" class="hidden"><div class="card"><h2>💡 Contoh Bertahap — Tahap <span id="tahapNo">1</span> dari 3</h2><div class="progress"><div id="progContoh" style="width:33%"></div></div><div id="contohIsi"></div>
+<button class="ghost" onclick="prevTahap()">← Sebelumnya</button> <button class="btn" onclick="nextTahap()">Selanjutnya →</button> <button class="btn2" onclick="show('latihan')">Ke Latihan Soal</button></div></section>
+
+<!-- LATIHAN -->
+<section id="latihan" class="hidden"><div class="card"><h2>✍️ Latihan 10 Soal Ide Pokok</h2><p>⏰ Sisa waktu: <b id="timer">15:00</b> &nbsp;|&nbsp; Soal <b id="soalNo">1</b> / 10 &nbsp;|&nbsp; <span id="jawabCount"></span></p><div id="soalIsi"></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="ghost" onclick="pindah(-1)">← Sebelumnya</button><button class="btn" onclick="pindah(1)">Berikutnya →</button><button class="btn2" onclick="selesai()">Selesai & Lihat Nilai</button></div>
+<div id="navSoal" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px"></div></div></section>
+
+<!-- HASIL -->
+<section id="hasil" class="hidden"><div class="card" style="text-align:center"><h2>🎉 Hasil Latihanmu!</h2><div style="font-size:56px;font-weight:900;color:#2563eb" id="skorBesar">0</div><p id="skorKet"></p><p id="skorDetail"></p><div id="confetti" style="font-size:32px"></div>
+<button class="btn" onclick="toggleReview()">Lihat Pembahasan</button> <button class="ghost" onclick="ulangi()">Ulangi Latihan</button> <button class="btn2" onclick="goBeranda()">Beranda / Menu</button></div>
+<div id="review" class="card hidden"></div></section>
+
+<!-- ADMIN -->
+<section id="admin" class="hidden"><div class="card"><h2>📊 Nilai Seluruh Siswa</h2><p class="badge">Peneliti: Mutiara Zahra Kharunnisa</p><p id="statAdmin"></p>
+<input id="cari" placeholder="Cari nama siswa..." oninput="renderAdmin()"><select id="filterKelas" onchange="renderAdmin()"><option>Semua</option><option>V-A</option><option>V-B</option><option>V-C</option><option>V-D</option><option>Lainnya</option></select>
+<div style="overflow-x:auto"><table><thead><tr><th>Nama</th><th>Kelas</th><th>Sekolah</th><th>Skor</th><th>Benar</th><th>Tanggal</th><th>Aksi</th></tr></thead><tbody id="tabelAdmin"></tbody></table></div>
+<button class="btn" onclick="exportCSV()">⬇ Ekspor CSV</button> <button style="background:#dc2626;color:#fff" onclick="hapusSemua()">🗑 Hapus Semua</button> <button class="ghost" onclick="show('dashboard')">← Beranda / Menu</button></div></section>
+
+<!-- MODAL PIN -->
+<div id="modalPin" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);align-items:center;justify-content:center;padding:16px" onclick="if(event.target===this) tutupPin()"><div class="card" style="max-width:400px;width:100%"><h2>Admin</h2><input id="pin" type="password" placeholder="Masukkan PIN"><button class="btn" style="width:100%" onclick="cekPin()">Buka Nilai Kelas</button><p id="pinErr" style="color:red"></p></div></div>
+</div>
+<footer>Peneliti: Mutiara Zahra Kharunnisa | E-LKPD Interaktif Berbasis Contoh Bertahap - Menentukan Ide Pokok Kelas V SD<br>Belajar bertahap, berani mencoba, dan bangga dengan prosesmu.</footer>
+<script>
+const SOAL=[
+{tema:"🌳 Lingkungan",p:"Hutan adalah paru-paru dunia. Pohon-pohon di hutan menghasilkan oksigen yang kita hirup setiap hari. Selain itu, hutan menjadi rumah bagi banyak hewan. Oleh karena itu, kita harus menjaga hutan agar tetap lestari.",o:["Pohon menghasilkan oksigen","Hutan adalah paru-paru dunia","Hutan rumah bagi hewan","Kita harus menanam pohon"],k:1},
+{tema:"🤝 Gotong Royong",p:"Warga Desa Sukamaju bekerja sama membersihkan selokan pada Minggu pagi. Ada yang menyapu, ada yang mengangkut sampah, dan ada yang menanam bunga di tepi jalan. Pekerjaan yang berat menjadi ringan karena dilakukan bersama-sama.",o:["Warga menanam bunga","Gotong royong membuat pekerjaan berat menjadi ringan","Warga membersihkan selokan","Selokan harus dibersihkan"],k:1},
+{tema:"💪 Kesehatan",p:"Olahraga teratur membuat tubuh sehat dan kuat. Saat berolahraga, otot menjadi lebih kuat dan jantung bekerja lebih baik. Anak yang rajin berolahraga juga lebih bersemangat belajar di sekolah.",o:["Jantung bekerja lebih baik","Olahraga teratur membuat tubuh sehat dan kuat","Anak rajin berolahraga","Otot menjadi lebih kuat"],k:1},
+{tema:"💻 Teknologi",p:"Internet membantu siswa belajar dari rumah. Melalui internet, siswa dapat membaca buku digital, menonton video pembelajaran, dan bertanya kepada guru. Namun, internet harus digunakan dengan bijak dan dalam waktu yang cukup.",o:["Internet membantu siswa belajar dari rumah","Siswa dapat membaca buku digital","Guru menjawab pertanyaan","Internet harus digunakan dengan bijak"],k:0},
+{tema:"🐱 Hewan",p:"Kucing adalah hewan peliharaan yang lucu dan setia. Kucing suka bermain dan membersihkan bulunya sendiri. Kucing juga pandai menangkap tikus sehingga rumah menjadi bersih.",o:["Kucing suka bermain","Kucing pandai menangkap tikus","Kucing adalah hewan peliharaan yang lucu dan setia","Bulu kucing bersih"],k:2},
+{tema:"🌱 Tumbuhan",p:"Tumbuhan membutuhkan cahaya matahari untuk tumbuh. Melalui cahaya matahari, tumbuhan membuat makanannya sendiri. Proses ini disebut fotosintesis. Tanpa cahaya matahari, tumbuhan akan layu dan mati.",o:["Tumbuhan membuat makanan sendiri","Cahaya matahari penting bagi pertumbuhan tumbuhan","Proses fotosintesis","Tumbuhan akan layu"],k:1},
+{tema:"📚 Membaca",p:"Membaca membuka jendela dunia. Dari buku, kita dapat mengenal negara lain, tokoh hebat, dan ilmu baru. Anak yang gemar membaca akan memiliki banyak kosakata dan mudah memahami pelajaran.",o:["Buku berisi ilmu baru","Membaca membuka jendela dunia","Anak gemar membaca","Kosakata menjadi banyak"],k:1},
+{tema:"🚲 Keselamatan",p:"Saat bersepeda, kita wajib memakai helm. Helm melindungi kepala jika kita terjatuh. Selain itu, kita harus bersepeda di jalur yang aman dan mematuhi rambu lalu lintas.",o:["Kita harus memakai helm saat bersepeda","Helm melindungi kepala","Bersepeda di jalur aman","Rambu lalu lintas harus dipatuhi"],k:0},
+{tema:"🥦 Makanan Sehat",p:"Sayur dan buah sangat baik untuk tubuh kita. Sayur mengandung vitamin yang membuat tubuh kuat. Buah membuat kulit sehat dan tubuh tidak mudah sakit. Karena itu, kita perlu makan sayur dan buah setiap hari.",o:["Buah membuat kulit sehat","Sayur mengandung vitamin","Sayur dan buah sangat baik untuk tubuh","Kita harus makan setiap hari"],k:2},
+{tema:"🏫 Sekolah",p:"Sekolahku bersih dan nyaman. Setiap pagi, siswa piket menyapu kelas dan menyiram tanaman. Halaman sekolah ditanami bunga warna-warni. Lingkungan yang bersih membuat belajar menjadi menyenangkan.",o:["Siswa piket menyapu kelas","Sekolahku bersih dan nyaman","Halaman ditanami bunga","Belajar menjadi menyenangkan"],k:1}];
+let siswa=JSON.parse(localStorage.getItem('lkpd_siswa')||'null'), tahap=1, cur=0, jawab=Array(10).fill(null), sisa=900, timerId=null, nilaiTerakhir=null;
+function goBeranda(){ if(siswa && siswa.nama){ show('dashboard'); } else { show('home'); } }
+function jawabContoh(btn,benar){ let box=document.getElementById('feedbackContoh'); document.querySelectorAll('#contohIsi .opt').forEach(b=>b.classList.remove('correct','wrong')); if(benar){ btn.classList.add('correct'); box.innerHTML='<b style="color:#16a34a">Betul! 🎉 Hebat!</b>'; } else { btn.classList.add('wrong'); box.innerHTML='<b style="color:#dc2626">Belum tepat. Coba lagi ya! 💪</b>'; } }
+function show(id){['home','dashboard','tujuan','materi','contoh','latihan','hasil','admin'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id)); if(id==='dashboard'&&siswa){document.getElementById('halo').textContent=siswa.nama;document.getElementById('infoSiswa').textContent=siswa.kelas+' • Absen '+siswa.absen+' • '+siswa.sekolah;} if(id==='contoh')renderContoh(); if(id==='latihan')renderSoal(); window.scrollTo(0,0);}
+function mulai(){const nama=document.getElementById('nama').value.trim(),kelas=document.getElementById('kelas').value,absen=document.getElementById('absen').value.trim(),sekolah=document.getElementById('sekolah').value.trim(); if(!nama){document.getElementById('err').textContent='Nama wajib diisi ya!';return;} siswa={nama,kelas,absen,sekolah}; localStorage.setItem('lkpd_siswa',JSON.stringify(siswa)); show('dashboard');}
+function renderContoh(){document.getElementById('tahapNo').textContent=tahap; document.getElementById('progContoh').style.width=(tahap*33)+'%';
+let h=''; if(tahap===1)h=`<h3>Tahap 1 — Contoh Ide Pokok</h3><p><b>Paragraf:</b> <b style="background:#fef08a">Membaca membuka jendela dunia.</b> Dari buku, kita dapat mengenal negara lain, tokoh hebat, dan ilmu baru.</p><p><b>Langkah:</b> 1) Baca semua → 2) Tanya: tentang apa? → 3) Kalimat yang dijelaskan kalimat lain adalah kalimat pertama.</p><h3>✍️ Coba Kerjakan — Soal Contoh 1</h3><p><b>Ide pokok paragraf di atas adalah...</b></p><button class="opt" onclick="jawabContoh(this,true)">A. Membaca membuka jendela dunia</button><button class="opt" onclick="jawabContoh(this,false)">B. Kita dapat mengenal negara lain</button><button class="opt" onclick="jawabContoh(this,false)">C. Tokoh hebat dari buku</button><p id="feedbackContoh"></p>`;
+if(tahap===2)h=`<h3>Tahap 2 — Contoh Membandingkan</h3><p><b>Paragraf A:</b> Olahraga membuat tubuh sehat dan kuat. Otot menjadi kuat, jantung bekerja lebih baik.</p><p><b>Paragraf B:</b> Warga bergotong royong membersihkan selokan. Pekerjaan berat menjadi ringan karena dilakukan bersama.</p><p><b>Bandingkan:</b> A membicarakan olahraga, B membicarakan gotong royong. Ide pokoknya berbeda karena topiknya berbeda!</p><h3>✍️ Coba Kerjakan — Soal Contoh 2</h3><p><b>Ide pokok Paragraf B adalah...</b></p><button class="opt" onclick="jawabContoh(this,false)">A. Olahraga membuat tubuh sehat</button><button class="opt" onclick="jawabContoh(this,true)">B. Gotong royong membuat pekerjaan berat menjadi ringan</button><button class="opt" onclick="jawabContoh(this,false)">C. Warga membersihkan selokan saja</button><p id="feedbackContoh"></p>`;
+if(tahap===3)h=`<h3>Tahap 3 — Contoh Soal Ide Pokok</h3><p>Kucing adalah hewan peliharaan yang lucu dan setia. Kucing suka bermain dan membersihkan bulunya sendiri.</p><h3>✍️ Coba Kerjakan — Soal Contoh 3</h3><p><b>Ide pokok paragraf tersebut adalah...</b></p><button class="opt" onclick="jawabContoh(this,true)">A. Kucing adalah hewan peliharaan yang lucu dan setia</button><button class="opt" onclick="jawabContoh(this,false)">B. Kucing suka bermain</button><button class="opt" onclick="jawabContoh(this,false)">C. Kucing membersihkan bulunya sendiri</button><p id="feedbackContoh"></p>`;
+document.getElementById('contohIsi').innerHTML=h;}
+function nextTahap(){if(tahap<3){tahap++;renderContoh();}} function prevTahap(){if(tahap>1){tahap--;renderContoh();}}
+function renderSoal(){if(!timerId){timerId=setInterval(()=>{sisa--; let m=Math.floor(sisa/60),s=sisa%60; document.getElementById('timer').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'); if(sisa<=0){clearInterval(timerId); selesai();}},1000);}
+let s=SOAL[cur]; document.getElementById('soalNo').textContent=cur+1; document.getElementById('jawabCount').textContent=jawab.filter(x=>x!==null).length+'/10 dijawab';
+document.getElementById('soalIsi').innerHTML=`<p><span class="pill">${s.tema}</span></p><p style="background:#f8fafc;padding:14px;border-radius:14px;line-height:1.7">${s.p}</p><p><b>Ide pokok paragraf tersebut adalah...</b></p>`+s.o.map((o,i)=>`<button class="opt ${jawab[cur]===i?'sel':''}" onclick="pilih(${i})">${'ABCD'[i]}. ${o}</button>`).join('');
+document.getElementById('navSoal').innerHTML=SOAL.map((_,i)=>`<button class="${jawab[i]!==null?'btn':'ghost'}" style="padding:8px 12px" onclick="cur=${i};renderSoal()">${i+1}</button>`).join('');}
+function pilih(i){jawab[cur]=i; renderSoal();} function pindah(d){cur=Math.max(0,Math.min(9,cur+d)); renderSoal();}
+function selesai(){clearInterval(timerId); let benar=SOAL.filter((s,i)=>jawab[i]===s.k).length, skor=benar*10; nilaiTerakhir={nama:siswa?.nama||'Siswa',kelas:siswa?.kelas||'-',absen:siswa?.absen||'',sekolah:siswa?.sekolah||'',skor,benar,tanggal:new Date().toLocaleString('id-ID')};
+let arr=JSON.parse(localStorage.getItem('lkpd_nilai')||'[]'); arr.push(nilaiTerakhir); localStorage.setItem('lkpd_nilai',JSON.stringify(arr));
+document.getElementById('skorBesar').textContent=skor; document.getElementById('skorKet').textContent=skor>=80?'Luar biasa! 🎉':skor>=60?'Bagus, sedikit lagi! 💪':'Jangan menyerah, coba lagi ya! 📖'; document.getElementById('skorDetail').textContent=`Benar ${benar} dari 10 soal`; document.getElementById('confetti').textContent=skor>=80?'🎊🎊🎊':''; document.getElementById('nilaiSaya').textContent=`Nilai terakhir: ${skor} (Benar ${benar}/10)`; show('hasil');
+document.getElementById('review').innerHTML=SOAL.map((s,i)=>`<p><b>Soal ${i+1} — ${s.tema}</b><br>${s.p}<br>Jawabanmu: ${jawab[i]!==null?s.o[jawab[i]]:'(tidak dijawab)'} ${jawab[i]===s.k?'✅':'❌'}<br>Jawaban benar: <b>${s.o[s.k]}</b></p>`).join('<hr>');}
+function toggleReview(){document.getElementById('review').classList.toggle('hidden');}
+function ulangi(){jawab=Array(10).fill(null); cur=0; sisa=900; timerId=null; show('latihan');}
+function openAdmin(){document.getElementById('modalPin').style.display='flex'; document.getElementById('pin').value=''; document.getElementById('pinErr').textContent='';}
+function tutupPin(){document.getElementById('modalPin').style.display='none';}
+function cekPin(){if(document.getElementById('pin').value==='1234'){tutupPin(); renderAdmin(); show('admin');}else document.getElementById('pinErr').textContent='PIN salah.';}
+function getNilai(){return JSON.parse(localStorage.getItem('lkpd_nilai')||'[]');}
+function renderAdmin(){let arr=getNilai(), cari=(document.getElementById('cari').value||'').toLowerCase(), fk=document.getElementById('filterKelas').value; let f=arr.filter(x=>(!cari||x.nama.toLowerCase().includes(cari))&&(fk==='Semua'||x.kelas===fk)); f.sort((a,b)=>b.skor-a.skor);
+document.getElementById('statAdmin').textContent=arr.length?`Jumlah siswa: ${arr.length} • Rata-rata: ${(arr.reduce((a,b)=>a+b.skor,0)/arr.length).toFixed(1)} • Tertinggi: ${Math.max(...arr.map(x=>x.skor))} • Terendah: ${Math.min(...arr.map(x=>x.skor))}`:'Belum ada nilai.';
+document.getElementById('tabelAdmin').innerHTML=f.length?f.map((x,i)=>`<tr><td>${x.nama}<br><small>Absen ${x.absen||'-'}</small></td><td>${x.kelas}</td><td>${x.sekolah||'-'}</td><td><b>${x.skor}</b></td><td>${x.benar}/10</td><td>${x.tanggal}</td><td><button onclick="hapusSatu(${arr.indexOf(x)})">🗑</button></td></tr>`).join(''):'<tr><td colspan="7">Belum ada nilai.</td></tr>';}
+function hapusSatu(i){let a=getNilai(); a.splice(i,1); localStorage.setItem('lkpd_nilai',JSON.stringify(a)); renderAdmin();}
+function hapusSemua(){if(confirm('Hapus semua data nilai?')){localStorage.removeItem('lkpd_nilai'); renderAdmin();}}
+function exportCSV(){let a=getNilai(); if(!a.length){alert('Belum ada data');return;} let csv='Nama,Kelas,Absen,Sekolah,Skor,Benar,Tanggal\n'+a.map(x=>`"${x.nama}","${x.kelas}","${x.absen}","${x.sekolah}",${x.skor},${x.benar},"${x.tanggal}"`).join('\n'); let blob=new Blob([csv],{type:'text/csv'}), u=URL.createObjectURL(blob), l=document.createElement('a'); l.href=u; l.download='nilai-ide-pokok.csv'; l.click();}
+if(siswa){document.getElementById('nama').value=siswa.nama; document.getElementById('kelas').value=siswa.kelas; document.getElementById('absen').value=siswa.absen||''; document.getElementById('sekolah').value=siswa.sekolah||'';}
+</script></body></html>
